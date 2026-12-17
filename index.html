@@ -92,7 +92,9 @@
   .creditos-box{background:var(--surface);border:1px solid #222;border-radius:16px;padding:20px;width:100%;margin-bottom:20px;}
   .creditos-box p{margin:8px 0;font-size:14px;color:var(--muted);}
   .creditos-box strong{color:var(--text);font-size:16px;display:block;margin-bottom:4px;}
-  .fecha-creacion{font-size:13px;color:var(--muted);margin-bottom:30px;line-height:1.5;}
+  .contacto-box{background:rgba(176,38,255,.08);border:1px solid rgba(176,38,255,.35);border-radius:14px;padding:14px;width:100%;margin-bottom:20px;font-size:12px;color:var(--muted);line-height:1.5;}
+  .contacto-box a{color:var(--purple);font-weight:700;text-decoration:none;}
+  .fecha-creacion{font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.5;}
   .btn-respaldo{width:100%;padding:15px;border-radius:12px;border:1px solid var(--surface2);background:var(--surface);color:var(--text);font-size:15px;font-weight:600;cursor:pointer;margin-bottom:12px;display:flex;justify-content:center;align-items:center;gap:10px;transition:all .2s;}
   .btn-respaldo:active{background:var(--surface2);}
   .btn-respaldo.export{border-color:rgba(57,255,20,.3);color:var(--green);}
@@ -150,10 +152,14 @@
 <div id="vista-info" class="vista">
   <div class="info-container">
     <div class="logo-texto">MIS GASTOS</div>
-    <div class="version">v1.5</div>
+    <div class="version">v1.6</div>
     <div class="creditos-box">
       <p>Creado por</p>
       <strong>LITTLEPUNK & DEEPSEEK</strong>
+    </div>
+    <div class="contacto-box">
+      ¿Querés usar el respaldo en tu Google Drive?<br>
+      Escribime a <a href="mailto:littlepunkdev@gmail.com?subject=Acceso%20a%20Mis%20Gastos">littlepunkdev@gmail.com</a> para agregarte a la lista de usuarios.
     </div>
     <div class="fecha-creacion" id="fechaCreacion"></div>
 
@@ -384,7 +390,6 @@ function renderAnalisis(){
   }).join("");
 }
 
-/* ===== LOCAL ===== */
 function exportarDatos() {
   if(movs.length === 0) { alert("No hay datos para exportar aún."); return; }
   const dataStr = JSON.stringify(movs, null, 2);
@@ -420,7 +425,6 @@ function importarDatos(event) {
   reader.readAsText(file);
 }
 
-/* ===== GOOGLE DRIVE ===== */
 let tokenDrive = null, tokenExp = 0, tokenClient = null;
 window.addEventListener("load", () => {
   setTimeout(() => {
